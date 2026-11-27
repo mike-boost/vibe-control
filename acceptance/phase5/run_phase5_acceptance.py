@@ -58,7 +58,15 @@ def main() -> int:
     closeout = PHASE5 / "PHASE5_CLOSEOUT_AUDIT.md"
     checks.append(CheckResult("phase5 closeout audit", closeout.is_file(), "exists"))
     hist = PHASE5 / "observed"
-    checks.append(CheckResult("observed dir", hist.is_dir(), "historical tracked observed exists"))
+    # Historical evidence comes from a real sync run (opt-in tracked update,
+    # never written by default gates). In local mode there is no real run to
+    # evidence, so an absent observed dir is a skip, not a failure.
+    if acceptance_local_mode() and not hist.is_dir():
+        checks.append(
+            CheckResult("observed dir", True, "skipped: VIBE_ACCEPTANCE_LOCAL (no historical observed)")
+        )
+    else:
+        checks.append(CheckResult("observed dir", hist.is_dir(), "historical tracked observed exists"))
 
     code, payload, err = run_cli(["knowledge", "receipt", "status", "--json"])
     present = bool(payload and payload.get("ok") and (payload.get("data") or {}).get("present"))

@@ -57,34 +57,56 @@ def main() -> int:
     if payload:
         save("config-validate.json", payload)
 
-    code, payload, err = run_cli(["knowledge", "inventory", "--json"])
-    ok = bool(payload and payload.get("ok"))
-    detail = err
-    if payload and payload.get("ok"):
-        docs = (payload.get("data") or {}).get("documents") or []
-        paths = {d.get("path") for d in docs}
-        ok = "docs/project/vibe-control-spec.md" in paths
-        detail = f"docs={len(docs)} paths={sorted(p for p in paths if p)}"
-        save("inventory.json", payload)
-    checks.append(CheckResult("knowledge inventory", ok, detail or ""))
-
     code, payload, err = run_cli(["knowledge", "notebook", "list", "--json"])
-    ok = bool(payload and payload.get("ok") and payload["data"].get("default_alias") == "OPM-test")
-    checks.append(CheckResult("notebook list", ok, err or "default_alias check"))
+    list_code = (payload.get("error") or {}).get("code") if payload else None
+    if list_code == "NOTEBOOKLM_NOT_CONFIGURED":
+        checks.append(CheckResult("notebook list", True, "skipped: notebook not configured"))
+    else:
+        ok = bool(payload and payload.get("ok") and payload["data"].get("default_alias") == "OPM-test")
+        checks.append(CheckResult("notebook list", ok, err or "default_alias check"))
     if payload:
         save("notebook-list.json", payload)
 
     code, payload, err = run_cli(["knowledge", "notebook", "status", "--json"])
+    status_code = (payload.get("error") or {}).get("code") if payload else None
     configured = bool(payload and payload.get("ok") and payload["data"].get("ref_configured"))
-    checks.append(
-        CheckResult(
-            "notebook status",
-            bool(payload and payload.get("ok")),
-            f"ref_configured={configured}",
+    if status_code == "NOTEBOOKLM_NOT_CONFIGURED":
+        checks.append(CheckResult("notebook status", True, "skipped: notebook not configured"))
+    else:
+        checks.append(
+            CheckResult(
+                "notebook status",
+                bool(payload and payload.get("ok")),
+                f"ref_configured={configured}",
+            )
         )
-    )
     if payload:
         save("notebook-status.json", payload)
+
+    # The inventory / notebook checks prove the author-local OPM-test setup
+    # (notebook ref from env / ignored .config/.env, corpus synced to it).
+    # Without any notebook configured there is nothing to verify yet, so
+    # skip them instead of failing a clean checkout; the setup hint at the
+    # end of the run tells the owner how to enable the real smoke.
+    not_configured = (
+        list_code == "NOTEBOOKLM_NOT_CONFIGURED" or status_code == "NOTEBOOKLM_NOT_CONFIGURED"
+    )
+
+    code, payload, err = run_cli(["knowledge", "inventory", "--json"])
+    if not_configured:
+        checks.append(CheckResult("knowledge inventory", True, "skipped: notebook not configured"))
+        if payload:
+            save("inventory.json", payload)
+    else:
+        ok = bool(payload and payload.get("ok"))
+        detail = err
+        if payload and payload.get("ok"):
+            docs = (payload.get("data") or {}).get("documents") or []
+            paths = {d.get("path") for d in docs}
+            ok = "docs/project/vibe-control-spec.md" in paths
+            detail = f"docs={len(docs)} paths={sorted(p for p in paths if p)}"
+            save("inventory.json", payload)
+        checks.append(CheckResult("knowledge inventory", ok, detail or ""))
 
     remote_checks = [
         ("remote-status", ["knowledge", "remote-status", "--notebook", "OPM-test", "--json"], "remote-status-before.json"),
