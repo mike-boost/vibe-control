@@ -15,7 +15,7 @@ body:
     attributes:
       label: Vibe version
       description: Output of `vibe --version`
-      placeholder: vibe-control 0.5.0
+      placeholder: vibe-control 0.5.14
     validations:
       required: true
   - type: dropdown
@@ -23,6 +23,8 @@ body:
     attributes:
       label: Install method
       options:
+        - install-user.sh from tag
+        - install-user.sh from main (untagged)
         - pipx from GitHub tag
         - pipx from git URL (untagged)
         - editable pip install -e

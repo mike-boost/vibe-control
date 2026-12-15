@@ -43,6 +43,6 @@ body:
     id: vibe-version
     attributes:
       label: Vibe version (if relevant)
-      placeholder: vibe-control 0.5.0
+      placeholder: vibe-control 0.5.14
     validations:
       required: false
