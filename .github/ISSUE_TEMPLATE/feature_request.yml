@@ -9,7 +9,7 @@ body:
         Feature requests should fit the product model: installable CLI, optional
         **knowledge** / **task**, validated by `vibe doctor`.
 
-        Out of scope unless product decision changes: PyPI, public OSS license flip,
+        Out of scope unless product decision changes: PyPI publishing,
         SDD/TDD as user features, plugin marketplace, roadmap/SSOT managers.
   - type: textarea
     id: problem
