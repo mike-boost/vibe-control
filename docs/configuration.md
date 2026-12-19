@@ -9,10 +9,10 @@ Packaged template: `src/vibe_control/templates/control.yaml` (via `vibe_control.
 
 - **Default disabled** — omit config, or keep `components.*.enabled: false`
 - **No silent auto-enable**
-- **Enableable features for this release:** `knowledge`, `task`
+- **Enableable features for this release:** `knowledge`, `task`, `hetu`
 - **Not supported yet:** `sdd`, `tdd` (do not enable; fail closed if enabled)
 - **No secrets in config** — notebook refs, tokens, cookies stay in local env / gitignored files
-- Provider names (`notebooklm`, `beads`) are **not** component IDs
+- Provider names (`notebooklm`, `beads`, `codebase_memory`) are **not** component IDs
 
 ## Discovery order
 
@@ -21,7 +21,7 @@ Packaged template: `src/vibe_control/templates/control.yaml` (via `vibe_control.
 3. `.config/vibe-control.yaml`
 4. `.vibe/control.yaml` (legacy)
 
-`--config` applies to Capability Profile gates as well (doctor + knowledge/task commands).
+`--config` applies to Capability Profile gates as well (doctor + knowledge/task/hetu commands).
 
 ## Minimal Capability Profile
 
@@ -31,6 +31,8 @@ components:
     enabled: false
   task:
     enabled: false
+  hetu:
+    enabled: false
 ```
 
 Copy the packaged template for a full valid skeleton (`project`, `knowledge`,
@@ -39,7 +41,7 @@ disabled). Then set `project.id` / `project.name` for your repo.
 
 ## Default-disabled behavior (verified)
 
-With both capabilities off:
+With all capabilities off:
 
 ```bash
 vibe doctor                 # ok; default_disabled=true; mutation=false

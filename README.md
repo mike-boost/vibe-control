@@ -3,9 +3,9 @@
 **Open-source CLI** for coding-agent workflows.
 
 Vibe Control helps a coding agent (and the humans who set boundaries) install one
-control layer, optionally enable **knowledge** and/or **task** features, and
-validate setup with `vibe doctor` — without turning every repo into a custom
-tooling project.
+control layer, optionally enable **knowledge**, **task**, and/or **hetu**
+features, and validate setup with `vibe doctor` — without turning every repo
+into a custom tooling project.
 
 **Status:** open source (MIT) · [github.com/mike-boost/vibe-control](https://github.com/mike-boost/vibe-control)
 
@@ -21,11 +21,12 @@ tooling project.
 |---|---|---|
 | `knowledge` | `components.knowledge.enabled` | Optional knowledge / NotebookLM-backed corpus (when configured) |
 | `task` | `components.task.enabled` | Optional Beads-backed task provider (when configured) |
+| `hetu` | `components.hetu.enabled` | Optional codebase-structure memory via codebase-memory-mcp (when configured) |
 
 Everything else in the Capability Profile defaults to **disabled**. There is **no
 silent auto-enable**. `sdd` / `tdd` are **not supported yet** — do not enable them.
 
-Provider names (`notebooklm`, `beads`) are **not** component IDs.
+Provider names (`notebooklm`, `beads`, `codebase_memory`) are **not** component IDs.
 
 ## Quickstart
 
@@ -138,6 +139,8 @@ components:
     enabled: false   # set true only when knowledge is ready
   task:
     enabled: false   # set true only when task/Beads is ready
+  hetu:
+    enabled: false   # set true only when hetu/codebase-memory is ready
 ```
 
 When enabling a feature, also complete that feature’s provider settings (no
@@ -162,7 +165,7 @@ enabling providers in production workflows.
 
 File issues on the [GitHub repo](https://github.com/mike-boost/vibe-control/issues) (bug / feature templates).
 
-Include `vibe --version`, install method, OS/Python, whether knowledge/task are
+Include `vibe --version`, install method, OS/Python, whether knowledge/task/hetu are
 enabled, and a **redacted** `vibe doctor --json` output.
 
 See [`docs/feedback.md`](docs/feedback.md). **Do not** attach tokens, cookies,
