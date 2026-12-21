@@ -38,6 +38,7 @@ Attach a **redacted** doctor JSON (or paste the relevant fields).
 - OS / Python version
 - Whether `components.knowledge.enabled` is true
 - Whether `components.task.enabled` is true
+- Whether `components.hetu.enabled` is true
 - Redacted `vibe doctor --json` output
 - Reproduction steps / expected vs actual
 

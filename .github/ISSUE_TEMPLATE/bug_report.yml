@@ -56,6 +56,15 @@ body:
         - "true"
     validations:
       required: true
+  - type: dropdown
+    id: hetu-enabled
+    attributes:
+      label: Is components.hetu.enabled true?
+      options:
+        - "false / unset"
+        - "true"
+    validations:
+      required: true
   - type: textarea
     id: doctor-json
     attributes:

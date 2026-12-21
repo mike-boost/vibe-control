@@ -15,6 +15,7 @@ def test_fresh_template_is_default_disabled_and_valid():
     comps = raw["components"]
     assert comps["knowledge"]["enabled"] is False
     assert comps["task"]["enabled"] is False
+    assert comps["hetu"]["enabled"] is False
     assert comps["sdd"]["enabled"] is False
     assert comps["tdd"]["enabled"] is False
 

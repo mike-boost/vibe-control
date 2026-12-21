@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Feature requests should fit the product model: installable CLI, optional
-        **knowledge** / **task**, validated by `vibe doctor`.
+        **knowledge** / **task** / **hetu**, validated by `vibe doctor`.
 
         Out of scope unless product decision changes: PyPI publishing,
         SDD/TDD as user features, plugin marketplace, roadmap/SSOT managers.
@@ -34,6 +34,7 @@ body:
         - configuration / Capability Profile
         - knowledge
         - task
+        - hetu
         - doctor / diagnostics
         - docs / feedback
         - other
