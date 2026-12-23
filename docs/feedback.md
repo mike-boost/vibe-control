@@ -34,7 +34,7 @@ Attach a **redacted** doctor JSON (or paste the relevant fields).
 ## Required fields (bugs)
 
 - Vibe version (`vibe --version`)
-- Install method (`install-user.sh` from tag, editable, other)
+- Install method (`install-user.sh` from tag, pipx from GitHub tag, editable, other)
 - OS / Python version
 - Whether `components.knowledge.enabled` is true
 - Whether `components.task.enabled` is true

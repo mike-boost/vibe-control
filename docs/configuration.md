@@ -49,6 +49,8 @@ vibe knowledge doctor --json
 # data.capability_disabled=true, skipped=true  (no NotebookLM probe)
 vibe task doctor --json
 # data.capability_disabled=true, skipped=true  (no Beads probe)
+vibe hetu doctor --json
+# data.capability_disabled=true, skipped=true  (no codebase-memory probe)
 ```
 
 ## Enable knowledge
@@ -126,9 +128,9 @@ Expected after enable:
 - non-ready index states block `product_ready` and closeout (closeout never auto-reindexes)
 - reindex apply requires `--expect-plan-binding` + `--confirm-hetu-reindex-apply` (no env dual gate)
 
-## Enable both Knowledge and Task
+## Enable more than one feature
 
-Same as above for each side. Keep `sdd` / `tdd` disabled unless intentionally researching.
+Same as above for each of knowledge, task, and hetu. Keep `sdd` / `tdd` disabled unless intentionally researching.
 
 ## Disable again
 

@@ -69,3 +69,11 @@ def test_user_facing_docs_exist():
     # not claim internal-only status anymore.
     assert "mit" in readme.lower()
     assert "internal use only" not in readme.lower()
+    # User-facing docs must cover hetu alongside knowledge/task, and the
+    # feedback install methods must include the documented pipx path.
+    configuration = (root / "docs/configuration.md").read_text(encoding="utf-8")
+    assert "vibe hetu doctor --json" in configuration
+    feedback = (root / "docs/feedback.md").read_text(encoding="utf-8")
+    assert "pipx from GitHub tag" in feedback
+    authentication = (root / "docs/authentication.md").read_text(encoding="utf-8")
+    assert "components.hetu" in authentication

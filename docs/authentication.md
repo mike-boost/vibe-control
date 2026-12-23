@@ -9,6 +9,7 @@ Vibe Control does **not** invent a new login system.
 | Vibe CLI | Reads provider readiness; never stores Google passwords |
 | NotebookLM | `notebooklm login` + local profile under `~/.notebooklm/` |
 | Beads | Local `bd` binary; no cloud login for embedded mode |
+| Hetu | Local `codebase-memory-mcp` binary; Vibe does not manage a login for it |
 | Consumer repo | Puts notebook **refs** in gitignored `.config/.env` only |
 
 Coding agents should treat auth as:
@@ -23,7 +24,7 @@ Coding agents should treat auth as:
 - Readonly auth-status / login-guide
 - Use an **already available** NotebookLM session
 - Write notebook ref to **gitignored** `.config/.env`
-- Enable `components.knowledge` / `components.task` in committed yaml (no secrets)
+- Enable `components.knowledge` / `components.task` / `components.hetu` in committed yaml (no secrets)
 - `knowledge sync --dry-run` then `--apply` when dry-run shows only managed add/update for the consumer corpus
 - `bd init --skip-agents` when `vibe task init-preview` recommends it for a fresh consumer
 
