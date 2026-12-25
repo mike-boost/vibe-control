@@ -1,9 +1,9 @@
 # Vibe Control — fresh project template (safe defaults).
 # Copy to: .config/vibe-control.yaml
 #
-# User path: install → configure → enable knowledge/task only if needed → vibe doctor
+# User path: install → configure → enable knowledge/task/hetu only if needed → vibe doctor
 # Do not put secrets, tokens, or notebook refs in this file.
-# Provider names (notebooklm, beads) are not component IDs.
+# Provider names (notebooklm, beads, codebase_memory) are not component IDs.
 
 project:
   id: example-project

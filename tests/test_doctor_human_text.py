@@ -43,6 +43,7 @@ def test_format_doctor_text_includes_core_fields():
                 "components": {
                     "knowledge": {"enabled": False, "available": True},
                     "task": {"enabled": False, "available": True},
+                    "hetu": {"enabled": True, "available": True},
                 },
                 "notebooklm": {"installed": False, "auth_state": "not_checked"},
                 "beads": {"installed": False},
@@ -52,6 +53,9 @@ def test_format_doctor_text_includes_core_fields():
     )
     assert "demo" in text
     assert "default_disabled=True" in text
+    assert "hetu:" in text
+    assert "hetu:        enabled=True available=True" in text
+    assert "enable only knowledge/task/hetu" in text
     assert "skills:" in text
     assert "condition=missing" in text
 

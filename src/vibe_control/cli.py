@@ -83,6 +83,8 @@ def format_doctor_text(envelope: dict[str, Any]) -> str:
         f"available={bool((comps.get('knowledge') or {}).get('available'))}",
         f"  task:        enabled={bool((comps.get('task') or {}).get('enabled'))} "
         f"available={bool((comps.get('task') or {}).get('available'))}",
+        f"  hetu:        enabled={bool((comps.get('hetu') or {}).get('enabled'))} "
+        f"available={bool((comps.get('hetu') or {}).get('available'))}",
         f"  notebooklm:  installed={nlm.get('installed')} auth={nlm.get('auth_state')}",
         f"  beads:       installed={beads.get('installed')}",
         f"  skills:      condition={skills.get('condition') or 'unknown'} "
@@ -96,7 +98,7 @@ def format_doctor_text(envelope: dict[str, Any]) -> str:
     for w in warnings[:5]:
         lines.append(f"  warning:     {w}")
     lines.append("  tip:         vibe doctor --json  # full machine-readable report")
-    lines.append("  tip:         enable only knowledge/task when providers are ready")
+    lines.append("  tip:         enable only knowledge/task/hetu when providers are ready")
     return "\n".join(lines) + "\n"
 
 
