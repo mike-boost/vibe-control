@@ -12,6 +12,10 @@ Vibe Control does **not** invent a new login system.
 | Hetu | Local `codebase-memory-mcp` binary; Vibe does not manage a login for it |
 | Consumer repo | Puts notebook **refs** in gitignored `.config/.env` only |
 
+When knowledge uses `provider: local_fts`, no NotebookLM login, binary, or
+notebook ref is required. The steps below apply only to
+`provider: notebooklm`.
+
 Coding agents should treat auth as:
 
 1. `vibe knowledge auth-status --json` — is a session already available?
@@ -39,7 +43,7 @@ Coding agents should treat auth as:
 
 | Key | Required? | Purpose |
 |---|---|---|
-| `NOTEBOOKLM_NOTEBOOK_<ALIAS>` | Yes, if knowledge enabled | Notebook id/ref for that alias |
+| `NOTEBOOKLM_NOTEBOOK_<ALIAS>` | Yes, if knowledge uses `provider: notebooklm` | Notebook id/ref for that alias (not needed for `local_fts`) |
 | `VIBE_CONTROL_CONFIG` | Optional | Override control.yaml path |
 | NotebookLM profile | Optional | Use `notebooklm -p <profile>`; not required in `.env` today |
 
