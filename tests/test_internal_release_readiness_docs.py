@@ -75,5 +75,10 @@ def test_user_facing_docs_exist():
     assert "vibe hetu doctor --json" in configuration
     feedback = (root / "docs/feedback.md").read_text(encoding="utf-8")
     assert "pipx from GitHub tag" in feedback
+    # The consumer .gitignore example must be referenced by its real
+    # checkout path (there is no top-level templates/ directory).
+    gitignore_example = "src/vibe_control/templates/gitignore.consumer.example"
+    assert gitignore_example in feedback
+    assert (root / gitignore_example).is_file()
     authentication = (root / "docs/authentication.md").read_text(encoding="utf-8")
     assert "components.hetu" in authentication

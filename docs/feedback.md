@@ -73,4 +73,6 @@ vibe diagnostics bundle --redacted --json   # local doctor+skills zip; never upl
 
 See [`docs/project/vibe-control-feedback-spec.md`](project/vibe-control-feedback-spec.md).
 
-Consumer repos: merge `templates/gitignore.consumer.example` (ignore `runtime/vibe-feedback/`).
+Consumer repos: merge `src/vibe_control/templates/gitignore.consumer.example`
+from a checkout (also shipped in the installed package; ignore
+`runtime/vibe-feedback/`).
