@@ -82,3 +82,8 @@ def test_user_facing_docs_exist():
     assert (root / gitignore_example).is_file()
     authentication = (root / "docs/authentication.md").read_text(encoding="utf-8")
     assert "components.hetu" in authentication
+    # This repo's own config mirrors the packaged template (apart from
+    # project id/name), so its header must not drop hetu/codebase_memory.
+    repo_config = (root / ".config/vibe-control.yaml").read_text(encoding="utf-8")
+    assert "enable knowledge/task/hetu only if needed" in repo_config
+    assert "Provider names (notebooklm, beads, codebase_memory)" in repo_config
